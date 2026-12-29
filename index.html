@@ -721,7 +721,7 @@ function carimba(o,quieto){if(!eu)return pedeBicho('Escolha seu bicho para ganha
  poeC({acao:'carimbar',obra:o,leva,membros:m,em:new Date(Date.now()+desvio).toISOString()});if(!quieto){navigator.vibrate?.(60);festa(o)}}
 const comQuem=c=>car().filter(x=>x.l===c.l&&x.o===c.o&&x.p!==c.p).map(x=>nomeP(x.p));
 function festa(o){const c=meus().get(o);if(!c)return;const n=comQuem(c),mi=MISSAO[o]&&!c.ouro;
- $('df').innerHTML=`<div class="fe">${selo(o,c,'bate')}<h2>${esc(nomeC(o))}</h2><p>${n.length?`Carimbo para você, ${esc(junta(n.length>5?[...n.slice(0,4),`mais ${n.length-4}`]:n))}.`:'Mais um no seu passaporte.'}</p>${mi?`<div class="mi"><b>Missão dourada</b><p>${MISSAO[o]}</p></div><button class="bt" id="fmi">Tirar a foto da missão</button>`:''}<button class="bt sec" id="fpa">Ver passaporte</button><button class="lk" id="ffe">Fechar</button></div>`;
+ $('df').innerHTML=`<div class="fe">${selo(o,c,'bate')}<h2>${esc(nomeC(o))}</h2><p>${n.length?`Carimbo para ${esc(junta(['você',...(n.length>5?[...n.slice(0,4),`mais ${n.length-4}`]:n)]))}.`:'Mais um no seu passaporte.'}</p>${mi?`<div class="mi"><b>Missão dourada</b><p>${MISSAO[o]}</p></div><button class="bt" id="fmi">Tirar a foto da missão</button>`:''}<button class="bt sec" id="fpa">Ver passaporte</button><button class="lk" id="ffe">Fechar</button></div>`;
  if(!$('df').open){$('df').showModal();pilha()}$('ffe').onclick=()=>$('df').close();$('fpa').onclick=()=>{$('df').close();abrePass()};if(mi)$('fmi').onclick=()=>{obraAlvo=o;missao={o,l:c.l};$('arq').click()}}
 function cumpriu(){if(!missao)return;const m=missao;missao=null;if($('df').open)$('df').close();if($('dp').open)$('dp').close();poeC({acao:'ouro',obra:m.o,leva:m.l});toast('Missão cumprida: carimbo dourado para o grupo!')}
 
