@@ -135,14 +135,18 @@ fo-to{display:block;position:relative;overflow:hidden;background:var(--rosa)}fo-
 #prox .so_{align-content:center;text-align:center;line-height:1.15}#prox .fim b{font-size:20px}#prox .fim{flex:1}@media(max-width:389px){.filt{gap:5px;padding-left:10px;padding-right:10px}.filt button{font-size:15px;gap:3px;padding:0 8px 0 6px}.filt svg{width:20px;height:20px}}
 #prox{touch-action:none}#prox .aba_{position:absolute;left:50%;top:-22px;width:72px;height:44px;margin-left:-36px;display:grid;place-items:center}#prox .aba_::before{content:"";position:absolute;inset:9px 8px;border-radius:13px;background:var(--cartao);box-shadow:0 0 0 1.500px var(--verde)}#prox .aba_ svg{position:relative;width:22px;height:22px;stroke-width:2.600}
 #prox.curto{min-height:56px;padding:6px 8px 6px 14px}#prox.curto .mini,#prox.curto .sel_,#prox.curto em,#prox.curto .ck,#prox.curto .fim span{display:none}#prox.curto .it{min-width:0}#prox.curto .it span{gap:0;min-width:0}#prox.curto .it b{font-size:18px;-webkit-line-clamp:1}#prox.curto .fim{padding:0}#prox.curto .ira{display:flex;align-items:center;gap:6px;width:auto;min-height:44px;height:44px;padding:0 12px}#prox.curto .ira svg{width:18px;height:18px}
+.topo{align-items:center}.topo .avatar{margin-left:0}#rt{width:44px;height:44px;border-radius:50%;background:var(--cartao);box-shadow:0 0 0 1.500px var(--verde),0 2px 0 1px #143c2c40;display:grid;place-items:center;margin-left:auto;flex:none}.rec_ svg{width:22px;height:22px;stroke-width:2.600}.lado #rl{height:36px;border-radius:18px}.lado{gap:7px}
+.sem-t .tira{display:none}.sem-t .tira+.filt{top:calc(70px + var(--st))}.sem-t .filt [aria-pressed=false]{display:none}.sem-l .lado button:not(#rl){display:none}
+@media(min-width:900px){.rec_{display:none!important}.sem-t .tira{display:flex}.sem-t .tira[hidden]{display:none}.sem-t .filt [aria-pressed=false]{display:flex}.sem-t .tira:not([hidden])+.filt{top:calc(152px + var(--st))}.sem-l .lado button:not(#rl){display:grid}}
+#prox.curto .aba_{top:-31px}@media(max-height:719px) and (max-width:899px){.lado [data-pausas]{display:none}}
 </style></head><body>
 <p id="sinal" role="status" hidden><b>Sem sinal.</b> Mapa, roteiro e Me guie funcionam.</p><div id="app">
 <main>
 <section id="v-mapa" class="vista" aria-label="Mapa">
  <div id="q" class="quadro"><svg id="m" role="group" aria-label="Mapa das obras"></svg></div>
- <div class="topo"><div class="seg" role="group" aria-label="Rota"><button data-r="r3">3h</button><button data-r="r6">6h</button><button data-r="minha">Minha</button><button data-r="tudo">Todas</button></div><button id="eu" class="avatar" aria-label="Meu bicho"></button></div>
+ <div class="topo"><div class="seg" role="group" aria-label="Rota"><button data-r="r3">3h</button><button data-r="r6">6h</button><button data-r="minha">Minha</button><button data-r="tudo">Todas</button></div><button id="rt" class="rec_"></button><button id="eu" class="avatar" aria-label="Meu bicho"></button></div>
  <div id="tira" class="tira" aria-label="Família no mapa"></div><div id="filt" class="filt" role="group" aria-label="Mostrar no mapa"></div>
- <div class="lado"><button data-pausas="tudo" aria-label="Comer, beber e banheiro"><svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 10.500h1.500a2.300 2.300 0 0 1 0 4.600H16M8.500 3v3M12.500 3v3"/></svg></button><button id="loc" aria-label="Centralizar em mim"></button><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button></div>
+ <div class="lado"><button id="rl" class="rec_"></button><button data-pausas="tudo" aria-label="Comer, beber e banheiro"><svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 10.500h1.500a2.300 2.300 0 0 1 0 4.600H16M8.500 3v3M12.500 3v3"/></svg></button><button id="loc" aria-label="Centralizar em mim"></button><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button></div>
  <button id="chip" class="chip" hidden></button><div id="prox"></div>
 </section>
 <section id="v-rota" class="vista painel" hidden><header><h1>Roteiro</h1><div class="seg" role="group" aria-label="Rota"><button data-r="r3">3h</button><button data-r="r6">6h</button><button data-r="minha">Minha</button><button data-r="tudo">Todas</button></div></header>
@@ -458,8 +462,10 @@ const credito=id=>{const f=FO[id];return`<p class="cred">${f?`${f[5]?f[5]+' ':''
 // com o aplicativo guardado e sinal bom, baixa as fotos aos poucos para funcionarem sem internet
 addEventListener('load',()=>setTimeout(async()=>{if(!navigator.serviceWorker?.controller||!navigator.onLine||navigator.connection?.saveData)return;for(const f of Object.values(FO))for(const u of[f[1],f[0]])await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;setTimeout(r,15000)});confereOff()},6000));
 // ---- casca do aplicativo ----
-let curtoP=le('inhotim-cartao')===1;
-const desk=()=>innerWidth>=900,TOPO=()=>desk()?84:(eu?200:134),BASE=()=>desk()?24:(curtoP?176:224),XO=()=>desk()?0:22,YC=H=>(TOPO()+H-BASE())/2+12;
+let curtoP=le('inhotim-cartao')===1,semT=le('inhotim-topo')===1,semL=le('inhotim-lado')===1;
+function pintaRec(){const v=$('v-mapa'),s=(b,on,d1,d2,a1,a2)=>{b.setAttribute('aria-expanded',!on);b.setAttribute('aria-label',on?a1:a2);b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${on?d1:d2}"/></svg>`};v.classList.toggle('sem-t',semT);v.classList.toggle('sem-l',semL);s($('rt'),semT,'M5 9l7 7 7-7','M5 15l7-7 7 7','Mostrar família e filtros','Ocultar família e filtros');s($('rl'),semL,'M15 5l-7 7 7 7','M9 5l7 7-7 7','Mostrar botões do mapa','Ocultar botões do mapa')}
+$('rt').onclick=()=>{semT=!semT;guarda('inhotim-topo',semT?1:null);pintaRec();mapa()};$('rl').onclick=()=>{semL=!semL;guarda('inhotim-lado',semL?1:null);pintaRec()};
+const desk=()=>innerWidth>=900,TOPO=()=>desk()?84:(semT?(mapF?134:86):eu?200:134),BASE=()=>desk()?24:(curtoP?176:224),XO=()=>desk()?0:22,YC=H=>(TOPO()+H-BASE())/2+12;
 const TESTE=!!API&&/[?&#]teste/.test(location.href),VK=TESTE?'inhotim-vistos-teste':'inhotim-vistos';
 const vistos=new Set((()=>{try{return JSON.parse(localStorage.getItem(VK))||[]}catch(e){return[]}})());
 const toast=t=>{$('av').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>{$('av').textContent=''},5500)};
@@ -845,7 +851,7 @@ async function marcaAgua(b){if(!eu)return pedeBicho('Escolha seu bicho para marc
 let secou=null;document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-mf]'))return filtra(b.dataset.mf);if(b=q('#prox [data-pa]'))return void setTimeout(()=>abrePausa(b.dataset.pa),0);if(b=q('#prox [data-marca]'))return marcaAgua(b);if(b=q('[data-pausas]'))return abrePausas(b.dataset.pausas==='tudo'&&mapF||b.dataset.pausas);if(!q('#da,#dc'))return;if(b=q('[data-fp]')){filP=b.dataset.fp;pintaPausas();mapa()}else if(q('[data-camp]')){camP=!camP;guarda('inhotim-pausas',camP);mapa();pintaPausas()}else if(b=q('[data-marca]'))marcaAgua(b);else if(b=q('#da [data-pa]')){const i=b.dataset.pa;abrePausa(i)}else if(b=q('[data-seca]')){if(secou!==b.dataset.seca){secou=b.dataset.seca;b.textContent='Toque de novo para tirar';return}secou=null;$('dc').close();poeA({acao:'tirar',id:b.dataset.seca});toast('Bebedouro retirado do mapa.')}});
 $('da').addEventListener('click',e=>{if(e.target.closest('[data-fecha],[data-guia]'))$('da').close()});
 // lembrete de agua: no parque, a cada 60 minutos com o app aberto
-setInterval(()=>{if(!eu||document.hidden||!deOnde())return;if(API&&!TESTE&&Date.now()-aguaEm>3e5)buscaAgua();const u=le('inhotim-gole')||0;if(!u)return guarda('inhotim-gole',Date.now());if(Date.now()-u>36e5){guarda('inhotim-gole',Date.now());toast('Hora de beber água. Toque na xícara do mapa para ver onde parar.')}},60000);
+setInterval(()=>{if(!eu||document.hidden||!deOnde())return;if(API&&!TESTE&&Date.now()-aguaEm>3e5)buscaAgua();const u=le('inhotim-gole')||0;if(!u)return guarda('inhotim-gole',Date.now());if(Date.now()-u>36e5){guarda('inhotim-gole',Date.now());toast('Hora de beber água. Toque em Água ou Café no mapa para ver onde parar.')}},60000);
 // ---- modo de teste (?teste): posicao simulada no Inhotim, so neste aparelho, e reconhecimento de qualquer objeto ----
 let andando=false,simRota=null;
 function poeSim(m){minha={lat:REC[0]-m[1]/110700,lon:REC[1]+m[0]/104500,prec:6,t:Date.now()};localSim()}
@@ -860,7 +866,7 @@ eu=API?le('inhotim-time'):null;
 const fotosDe=id=>{const l=fotos.filter(f=>f.obra===id).slice(0,6);return l.length?`<div><h4>Fotos da família aqui</h4><div class="galeria">${l.map(f=>`<button data-f="${esc(f.id)}" aria-label="Foto de ${esc(f.nome)}"><img src="${esc(f.mini)}" alt=""></button>`).join('')}</div></div>`:''};
 
 $('ini').innerHTML=Array.from({length:9},(_,i)=>570+i*30).map(m=>`<option value="${m}">${h(m)}</option>`).join('');$('ini').value=ini;$('ini').onchange=e=>{ini=+e.target.value;tudo()};
-$('ficha').inert=true;pintaFiltro();ligaTeste();if(minha_.ids.length){instala({ids:minha_.ids.filter(i=>O[i]),alm:minha_.alm,ini:minha_.ini||570,de:minha_.de||REC});if((le('inhotim')||{}).r==='minha'){rota='minha';sel=minha_.ids[0]}}if(rota==='minha')poeIni(R.minha.ini);vai(desk()?'rota':'mapa');tudo();pintaTime();if(eu){const u=le('inhotim-ult');if(u){pessoas=u;pintaTime()}ciclo();recuperaFila();if(le('inhotim-loc')&&!TESTE)liga()}else if(!le('inhotim-guia'))passo(1);
+$('ficha').inert=true;pintaFiltro();pintaRec();ligaTeste();if(minha_.ids.length){instala({ids:minha_.ids.filter(i=>O[i]),alm:minha_.alm,ini:minha_.ini||570,de:minha_.de||REC});if((le('inhotim')||{}).r==='minha'){rota='minha';sel=minha_.ids[0]}}if(rota==='minha')poeIni(R.minha.ini);vai(desk()?'rota':'mapa');tudo();pintaTime();if(eu){const u=le('inhotim-ult');if(u){pessoas=u;pintaTime()}ciclo();recuperaFila();if(le('inhotim-loc')&&!TESTE)liga()}else if(!le('inhotim-guia'))passo(1);
 if(API&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(confereOff,1500)).catch(()=>{});
 if(!navigator.onLine)sinal(false);
 }
