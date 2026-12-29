@@ -103,6 +103,9 @@ blockquote{font:italic 21px/1.4 "Alegreya Sans",sans-serif;color:var(--vinho)}.d
 
 #sinal{position:fixed;z-index:7;left:0;right:0;top:0;min-height:calc(34px + var(--st));padding:calc(5px + var(--st)) 12px 5px;background:var(--ouro);text-align:center;font-size:16px;line-height:1.3;border-bottom:1.500px solid var(--verde)}body.sem #app{top:calc(34px + var(--st));--st:0px}
 #off.ok{color:var(--verde);font-weight:700;padding-bottom:6px}
+
+.chip{position:absolute;left:12px;top:calc(150px + var(--st));background:var(--ouro);border-radius:17px;min-height:34px;padding:4px 14px;font-weight:700;font-size:16px;box-shadow:0 0 0 1.500px var(--verde)}.chip u{text-underline-offset:3px}
+#ra>.seg button{padding:0 11px;font-size:16px}#ra>.seg{right:76px;width:max-content;max-width:calc(100vw - 90px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 </style></head><body>
 <p id="sinal" role="status" hidden><b>Sem sinal.</b> Mapa, roteiro e Me guie funcionam.</p><div id="app">
 <main>
@@ -111,7 +114,7 @@ blockquote{font:italic 21px/1.4 "Alegreya Sans",sans-serif;color:var(--vinho)}.d
  <div class="topo"><div class="seg" role="group" aria-label="Rota"><button data-r="r3">3h</button><button data-r="r6">6h</button><button data-r="minha">Minha</button><button data-r="tudo">Todas</button></div><button id="eu" class="avatar" aria-label="Meu bicho"></button></div>
  <div id="tira" class="tira" aria-label="Família no mapa"></div>
  <div class="lado"><button id="loc" aria-label="Centralizar em mim"></button><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button></div>
- <div id="prox"></div>
+ <button id="chip" class="chip" hidden></button><div id="prox"></div>
 </section>
 <section id="v-rota" class="vista painel" hidden><header><h1>Roteiro</h1><div class="seg" role="group" aria-label="Rota"><button data-r="r3">3h</button><button data-r="r6">6h</button><button data-r="minha">Minha</button><button data-r="tudo">Todas</button></div></header>
  <button class="chama" data-plano="c"><svg class="med_" viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="25" text-anchor="middle" font-size="25">🦉</text></svg><span><b>Monte uma rota só sua</b><small>Converse com o guia, por texto ou voz</small></span></button><div id="prog"></div><label class="ini">Começar às <select id="ini"></select></label><p id="res"></p><div id="lista"></div>
@@ -150,7 +153,7 @@ blockquote{font:italic 21px/1.4 "Alegreya Sans",sans-serif;color:var(--vinho)}.d
 <form class="passo escolha" data-p="2" id="fe"><div id="prev"></div><div class="bichos" id="bichos" role="radiogroup" aria-label="Seu bicho"></div><label>Seu nome<input id="nom" autocomplete="name" maxlength="40" minlength="2" required placeholder="Como a família te chama"></label><button class="bt" id="be">Entrar na exposição</button><button type="button" class="lk" id="i2">Agora não</button></form>
 <div class="passo local" data-p="3"><div id="prev3"></div><h2>Quer aparecer no mapa?</h2><p>Só a família vê onde você está. Atualiza enquanto o aplicativo está aberto na tela, e você desliga quando quiser.</p><button class="bt" id="i3">Mostrar onde estou</button><button class="lk" id="i4">Agora não</button></div>
 </div>
-<dialog id="ra" aria-label="Câmera"><video id="rv" playsinline muted></video><div class="mira" aria-hidden="true"></div><div class="seg" role="group" aria-label="O que reconhecer"><button data-k="obra" aria-pressed="true">Obra</button><button data-k="vida" aria-pressed="false">Planta e bicho</button></div><div id="rp"></div><div class="nv"><div id="nt" role="status"></div><div id="ns"></div><div class="nc"><svg id="nr" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div><small id="nl">Indo até</small><b id="nd"></b><p><strong id="nm"></strong> <span id="nq"></span></p></div><button class="bt" id="nsim" hidden>Ver simulação</button><button class="bt" id="nf">Ver a obra</button><div class="nb"><button class="bt" id="nbolso">Modo bolso</button><button class="bt sec" id="nvoz" aria-pressed="true"></button><button class="bt sec" id="nx">Parar</button></div><small class="av">Pare para olhar a tela. Caminhe olhando para o chão.</small></div></div><button id="rz" aria-label="Fechar câmera">×</button><div class="rbx"><div id="rc" aria-live="polite"></div><div class="acoes"><button class="bt" id="rb">Reconhecer</button><button class="bt sec" id="qb">Usar uma foto</button></div><small>A foto é analisada por uma IA externa só para o reconhecimento. Evite rostos.</small></div></dialog><input type="file" id="qa" accept="image/*" hidden>
+<dialog id="ra" aria-label="Câmera"><video id="rv" playsinline muted></video><div class="mira" aria-hidden="true"></div><div class="seg" role="group" aria-label="O que reconhecer"><button data-k="obra" aria-pressed="true">Obra</button><button data-k="vida" aria-pressed="false">Planta e bicho</button><button data-k="objeto" aria-pressed="false" hidden>Qualquer coisa</button></div><div id="rp"></div><div class="nv"><div id="nt" role="status"></div><div id="ns"></div><div class="nc"><svg id="nr" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div><small id="nl">Indo até</small><b id="nd"></b><p><strong id="nm"></strong> <span id="nq"></span></p></div><button class="bt" id="nsim" hidden>Ver simulação</button><button class="bt" id="nf">Ver a obra</button><div class="nb"><button class="bt" id="nbolso">Modo bolso</button><button class="bt sec" id="nvoz" aria-pressed="true"></button><button class="bt sec" id="nx">Parar</button></div><small class="av">Pare para olhar a tela. Caminhe olhando para o chão.</small></div></div><button id="rz" aria-label="Fechar câmera">×</button><div class="rbx"><div id="rc" aria-live="polite"></div><div class="acoes"><button class="bt" id="rb">Reconhecer</button><button class="bt sec" id="qb">Usar uma foto</button></div><small>A foto é analisada por uma IA externa só para o reconhecimento. Evite rostos.</small></div></dialog><input type="file" id="qa" accept="image/*" hidden>
 <dialog id="plano" aria-label="Montar rota"><header><div class="seg" role="group"><button data-m="c">Conversar</button><button data-m="e">Escolher</button></div><button id="pf" aria-label="Fechar">×</button></header>
 <div id="pc"><div id="chat" aria-live="polite"></div><div id="sug" class="chips"><button data-s>Tenho 2 horas</button><button data-s>Estou com crianças</button><button data-s>Fugir do sol e da chuva</button><button data-s>Quero fotografia</button><button data-s>Andar pouco</button><button data-s>Partir de onde estou</button></div><form id="cf"><input id="ct" autocomplete="off" maxlength="300" placeholder="Escreva ou fale" aria-label="Mensagem para o guia"><button type="button" id="cm" aria-label="Falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button id="ce" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/></svg></button></form></div>
 <div id="pe" hidden><label class="alm"><input type="checkbox" id="ea"> Parar para almoçar</label><div id="el"></div><div id="er"></div></div></dialog><dialog id="bolso" aria-label="Modo bolso"><div><p id="bo1"></p><p id="bo2"></p></div><button id="bosai"><i></i><span>Segure para voltar</span></button></dialog><dialog id="ver" aria-label="Foto"></dialog>
@@ -305,10 +308,10 @@ function pintaFotos(){const k=[!!eu,filtro,fotos.map(f=>f.id)].join();if(k===fot
 $('filtro').onclick=e=>{const b=e.target.closest('[data-a]');if(b){filtro=b.dataset.a||null;pintaFotos()}};
 async function ciclo(){
  if(!eu||ocupado||document.hidden)return;ocupado=true;
- try{const envia=minha&&seguindo!==null&&(minha!==ultPos||Date.now()-ultEnvio>60000)&&Date.now()-minha.t<120000,m=minha;
+ try{const envia=!TESTE&&minha&&seguindo!==null&&(minha!==ultPos||Date.now()-ultEnvio>60000)&&Date.now()-minha.t<120000,m=minha;
   const r=await api('estado',envia?{pos:{lat:m.lat,lon:m.lon,prec:m.prec}}:{});if(!eu)return;
   if(envia){ultPos=m;ultEnvio=Date.now()}
-  desvio=Date.parse(r.agora)-Date.now();pessoas=r.pessoas;
+  desvio=Date.parse(r.agora)-Date.now();pessoas=r.pessoas;localSim();
   if(r.fotos!==fotos.length||r.ultima!==(fotos[0]?.id??null)){const f=await api('fotos',{tenho:fotos.map(f=>f.id)}),v=new Map(fotos.concat(f.novas).map(x=>[x.id,x]));fotos=f.ids.map(i=>v.get(i)).filter(Boolean)}
   sinal(true);guarda('inhotim-ult',pessoas);
   pintaTime();
@@ -319,14 +322,14 @@ $('fe').onsubmit=async e=>{e.preventDefault();const bi=document.querySelector('[
  try{eu=await api('entrar',{codigo:chave(),nome:$('nom').value.trim().replace(/\s+/g,' '),bicho:bi});guarda('inhotim-time',eu);pintaTime();passo(3);ciclo()}catch(x){toast(x.message)}$('be').disabled=false};
 $('bichos').innerHTML=Object.entries(BI).map(([k,b])=>`<label><input type="radio" name="bi" value="${k}" aria-label="${b[1]}${b[2]?', reservado para '+b[2]:''}">${bic(k)}<span>${b[2]||b[1]}</span></label>`).join('');
 $('bichos').onchange=e=>{const d=BI[e.target.value][2],n=$('nom');if(d)n.value=d;else if(Object.values(BI).some(b=>b[2]===n.value))n.value='';previa()};
-function liga(){
+function liga(){if(TESTE){seguindo=-1;poeSim(mt([minha.lat,minha.lon]));pintaTime();return}
  const ok=p=>{minha={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy,t:Date.now()};if(!ultPos)ciclo()};
  const ko=e=>{if(e.code===1){desliga();toast('O navegador bloqueou a localização. Libere em Ajustes, na permissão de localização deste site, e toque de novo.')}else toast('Ainda sem sinal de GPS. Em área aberta costuma resolver.')};
  if(!API){seguindo=1;ok({coords:{latitude:-20.12472,longitude:-44.21800,accuracy:8}})}
  else if(!navigator.geolocation){toast('Este navegador não oferece localização. Abra o link no Safari ou no Chrome.');return}
  else seguindo=navigator.geolocation.watchPosition(ok,ko,{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
  $('av').textContent='';guarda('inhotim-loc',1);pintaTime()}
-async function desliga(){if(API&&seguindo!==null)navigator.geolocation.clearWatch(seguindo);seguindo=null;minha=ultPos=null;guarda('inhotim-loc',null);
+async function desliga(){if(TESTE)return toast('No modo de teste a posição é simulada e só aparece neste aparelho.');if(API&&seguindo!==null)navigator.geolocation.clearWatch(seguindo);seguindo=null;minha=ultPos=null;guarda('inhotim-loc',null);
  const p=pessoas.find(p=>p.id===eu?.id);if(p)p.lat=p.lon=null;pintaTime();
  while(ocupado)await new Promise(r=>setTimeout(r,200));
  for(let i=0;i<4;i++){try{await api('parar');toast('Você saiu do mapa.');ciclo();return}catch(e){if(e.status===401)return;$('av').textContent='Você parou de enviar, mas sem conexão a última posição ainda aparece para a família. Vou tentar apagar de novo.';await new Promise(r=>setTimeout(r,8000));if(seguindo!==null||!eu)return}}}
@@ -361,7 +364,7 @@ let ra=null;
 const rumo=e=>{if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0)return e.webkitCompassHeading;if(!e.absolute||e.alpha===null)return null;
  if(Math.abs(e.beta)<28&&Math.abs(e.gamma)<40)return(360-e.alpha)%360;const r=Math.PI/180,a=e.alpha*r,b=e.beta*r,g=e.gamma*r,x=-Math.cos(a)*Math.sin(g)-Math.sin(a)*Math.sin(b)*Math.cos(g),y=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g);return(Math.atan2(x,y)/r+360)%360};
 const gira=(a,b)=>((a-b+540)%360+360)%360-180;
-function virou(e){if(!ra||ra.sim)return;const h=rumo(e);if(h===null)return;const v=(h+DECL+360)%360;ra.h=ra.h===null?v:(ra.h+gira(v,ra.h)*.25+360)%360;if(!ra.raf)ra.raf=requestAnimationFrame(()=>{if(ra){ra.raf=0;placas()}})}
+function virou(e){if(!ra)return;const h=rumo(e);if(h===null)return;if(ra.sim&&!ra.hreal){ra.hreal=true;ra.h=null}const v=(h+DECL+360)%360;ra.h=ra.h===null?v:(ra.h+gira(v,ra.h)*.25+360)%360;if(!ra.raf)ra.raf=requestAnimationFrame(()=>{if(ra){ra.raf=0;placas()}})}
 function placas(){if(nav)return guiaNav();if(ra.vida)return;const p=ra.pos;if(!p||ra.h===null){$('rp').innerHTML='';return}
  const A=mt([p.lat,p.lon]),l=Object.keys(O).map(id=>{const B=mt(O[id]),x=B[0]-A[0],y=B[1]-A[1];return{id,d:Math.hypot(x,y),g:gira(Math.atan2(x,-y)*180/Math.PI,ra.h)}}).filter(o=>o.d>25&&o.d<350&&Math.abs(o.g)<30).sort((a,b)=>a.d-b.d).slice(0,4);
  $('rp').innerHTML=l.map((o,i)=>`<button class="placa" data-o="${o.id}" style="left:${50+o.g/27*50}%;top:${44-i*11}%"><b>${O[o.id][4]}</b>${Math.round(o.d/10)*10} m</button>`).join('')}
@@ -376,6 +379,7 @@ async function reconhece(fonte){const s=ra;if(!s||s.busy)return;if(!fonte&&!$('r
  s.busy=true;s.ult=Date.now();if($('rv').videoWidth)s.lido=mostra();$('rb').disabled=true;dica('Reconhecendo…');
  try{const v=$('rv'),b=await reduz(fonte||{width:v.videoWidth,height:v.videoHeight,v},1024,.8),img=await new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result.split(',')[1]);l.readAsDataURL(b)});
   const p=s.pos,n=p&&(p.prec||0)<80?perto(p):null;let r;
+  if(s.obj){r=await ia('objeto',{img});if(ra!==s)return;if(r.sem)dica('O reconhecimento está sem resposta agora. Tente de novo.');else if(!r.nome)dica('Não achei um objeto claro. Chegue mais perto.');else cartaoObjeto(r);return}
   if(s.vida){r=await ia('vida',{img});if(ra!==s)return;if(r.sem)dica('O reconhecimento de plantas e bichos está desligado ou sem resposta agora. Tente de novo em instantes.');else if(!r.tipo)dica('Não vi planta nem bicho nessa foto. Chegue mais perto e deixe um só no centro.');else cartaoVida(r,b);return}
   
   try{r=await ia('obra',{img,pos:p?{lat:p.lat,lon:p.lon}:null})}catch(e){if(ra!==s)return;if(e.status===401)throw e;r={sem:1,falha:e.message};if(e.status===429)s.auto=false}
@@ -397,15 +401,16 @@ async function abreRA(){if(!eu&&!nav)return pedeBicho('Escolha seu bicho para us
  try{if(!API&&nav)throw 0;const m=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});if(ra!==s){m.getTracks().forEach(t=>t.stop());return}s.m=m;$('rv').srcObject=m;await $('rv').play().catch(()=>{})}
  catch(e){if(ra!==s)return;$('ra').classList.add('semcam');if(!API&&nav){nav.sim=true;s.sim=true;demoAnda()}dica('A câmera não abriu. Libere a câmera nos ajustes do navegador ou use uma foto já tirada.')}
  await perm;if(ra!==s)return;addEventListener('deviceorientationabsolute',virou);addEventListener('deviceorientation',virou);
- if(API&&navigator.geolocation)s.w=navigator.geolocation.watchPosition(p=>{if(s.sim)return;s.neg=false;s.pos={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy};if(ra===s){placas();if(nav)guiaNav()}},e=>{if(e.code===1)s.neg=true;if(ra===s&&nav)guiaNav()},{enableHighAccuracy:true,maximumAge:5000});
+ if(API&&navigator.geolocation&&!TESTE)s.w=navigator.geolocation.watchPosition(p=>{if(s.sim)return;s.neg=false;s.pos={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy};if(ra===s){placas();if(nav)guiaNav()}},e=>{if(e.code===1)s.neg=true;if(ra===s&&nav)guiaNav()},{enableHighAccuracy:true,maximumAge:5000});
  s.t=setInterval(()=>{olha();if(nav)guiaNav()},700);if(s.m)dica('Aponte para a obra ou para o prédio e segure firme.')}
-function fechaRA(){const s=ra;ra=null;nav=null;try{speechSynthesis.cancel()}catch(e){}apagavel();$('ra').classList.remove('nav','semcam');if(s){clearInterval(s.t);s.m?.getTracks().forEach(t=>t.stop());if(s.w!==undefined)navigator.geolocation.clearWatch(s.w)}removeEventListener('deviceorientationabsolute',virou);removeEventListener('deviceorientation',virou);$('rv').srcObject=null;$('rp').innerHTML='';if($('ra').open)$('ra').close()}
+function fechaRA(){const s=ra;if(TESTE&&s?.sim&&s.pos){poeSim(mt([s.pos.lat,s.pos.lon]));simRota=null}ra=null;nav=null;try{speechSynthesis.cancel()}catch(e){}apagavel();$('ra').classList.remove('nav','semcam');if(s){clearInterval(s.t);s.m?.getTracks().forEach(t=>t.stop());if(s.w!==undefined)navigator.geolocation.clearWatch(s.w)}removeEventListener('deviceorientationabsolute',virou);removeEventListener('deviceorientation',virou);$('rv').srcObject=null;$('rp').innerHTML='';if($('ra').open)$('ra').close()}
 $('qc').onclick=()=>{nav=null;abreRA()};$('rz').onclick=fechaRA;$('ra').addEventListener('close',()=>{if(ra)fechaRA()});$('rb').onclick=()=>{if(ra){ra.id=null;reconhece()}};
 $('rp').onclick=e=>{const b=e.target.closest('[data-o]');if(b)cartao(b.dataset.o,'Escolhida pela placa na tela.')};
 const ORN_F=`<svg viewBox="-60 90 400 480" aria-hidden="true"><use href="#ramo"/></svg>`;
 // ---- casca do aplicativo ----
 const desk=()=>innerWidth>=900,TOPO=()=>desk()?84:(eu?152:86),BASE=()=>desk()?24:224,XO=()=>desk()?0:22,YC=H=>(TOPO()+H-BASE())/2+12;
-const vistos=new Set((()=>{try{return JSON.parse(localStorage.getItem('inhotim-vistos'))||[]}catch(e){return[]}})());
+const TESTE=!!API&&/[?&#]teste/.test(location.href),VK=TESTE?'inhotim-vistos-teste':'inhotim-vistos';
+const vistos=new Set((()=>{try{return JSON.parse(localStorage.getItem(VK))||[]}catch(e){return[]}})());
 const toast=t=>{$('av').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>{$('av').textContent=''},5500)};
 let vista_='mapa',obraAlvo=null,filtro=null;
 const mini=id=>arte(id).replace('viewBox="0 0 200 84"','viewBox="52 6 96 78"').replace('class="arte"','class="arte mini"');
@@ -420,7 +425,7 @@ const previa=()=>{const b=document.querySelector('[name=bi]:checked')?.value;$('
 const pilha=()=>{if(!history.state?.c)history.pushState({c:1},'')};
 addEventListener('popstate',()=>{if(ra)fechaRA();if($('ver').open)$('ver').close();if($('plano').open)$('plano').close();fechaFicha()});
 function centra(p,sobe){Z=Math.max(Z,2.2);mapa();const a=mt(p);px=-(a[0]-vista.cx)*vista.k;py=-(a[1]-vista.cy)*vista.k-(sobe&&!desk()?q.clientHeight*.17:0);mapa()}
-function marca(id){vistos.has(id)?vistos.delete(id):vistos.add(id);try{localStorage.setItem('inhotim-vistos',JSON.stringify([...vistos]))}catch(e){}lista();mapa();if($('ficha').classList.contains('on'))ficha()}
+function marca(id){vistos.has(id)?vistos.delete(id):vistos.add(id);try{localStorage.setItem(VK,JSON.stringify([...vistos]))}catch(e){}lista();mapa();if($('ficha').classList.contains('on'))ficha()}
 const horas=()=>{const m={};if(rota!=='tudo')plano().out.forEach(b=>b.its?.forEach(i=>m[i.id]=i));return m};
 const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 function lista(){const s=seq(),f=s.filter(i=>vistos.has(i)).length;
@@ -482,10 +487,10 @@ async function recuperaFila(){const ks=await loja('readonly',s=>s.getAllKeys()),
 let pronto_=false;async function confereOff(){try{pronto_=!!(navigator.serviceWorker?.controller&&await caches.match('./'))}catch(e){pronto_=false}const p=$('off');if(p)p.textContent=pronto_?'Pronto para usar sem sinal':'';p?.classList.toggle('ok',pronto_)}
 // ---- IA (obra, planta e bicho, conversa) ----
 async function ia(acao,d={}){if(!API)return{sem:1};const c=new AbortController(),t=setTimeout(()=>c.abort(),36000);
- try{const r=await fetch(API.replace(/passeio$/,'ia'),{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({acao,token:eu?.token,...d})}),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||'O reconhecimento falhou. Tente de novo.');e.status=r.status;throw e}return j}
+ try{const r=await fetch(API.replace(/passeio$/,acao==='objeto'?'objeto':'ia'),{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({acao,token:eu?.token,...d})}),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||'O reconhecimento falhou. Tente de novo.');e.status=r.status;throw e}return j}
  catch(e){if(!e.status)e.message='Sem conexão agora. Tente de novo quando o sinal voltar.';throw e}finally{clearTimeout(t)}}
-function modoCam(v){if(!ra)return;ra.vida=v;ra.id=null;ra.ult=Date.now();document.querySelectorAll('#ra [data-k]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='vida')===v));$('rp').innerHTML='';dica(v?'Chegue perto da folha, da flor ou do bicho e toque em Reconhecer.':'Aponte para a obra ou para o prédio e segure firme.')}
-document.querySelector('#ra .seg').onclick=e=>{const b=e.target.closest('[data-k]');if(b)modoCam(b.dataset.k==='vida')};
+function modoCam(k){if(!ra)return;const v=k===true||k==='vida',o=k==='objeto';ra.vida=v||o;ra.obj=o;ra.id=null;ra.ult=Date.now();document.querySelectorAll('#ra [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(o?'objeto':v?'vida':'obra')));$('rp').innerHTML='';dica(o?'Aponte para qualquer objeto e toque em Reconhecer.':v?'Chegue perto da folha, da flor ou do bicho e toque em Reconhecer.':'Aponte para a obra ou para o prédio e segure firme.')}
+document.querySelector('#ra .seg').onclick=e=>{const b=e.target.closest('[data-k]');if(b)modoCam(b.dataset.k)};
 let achado=null;
 function cartaoVida(r,b){achado=new File([b],'inhotim-natureza.jpg',{type:'image/jpeg'});ra.id='vida';const parece=r.certeza!=='alta';
  $('rc').innerHTML=`<h3>${parece?'Parece ser ':''}${esc(r.nome||r.cientifico)}</h3><p class="sci"><i>${esc(r.cientifico)}</i>${r.nivel==='especie'?'':r.nivel==='genero'?' (só até o gênero)':' (só até a família)'}</p>${r.cuidado?`<p class="cui"><b>Cuidado:</b> ${esc(r.cuidado)}</p>`:''}<p>${esc(r.curiosidade)}</p><p class="rn">${esc(r.porque)}${r.parecidas?.length?` Pode ser confundida com ${r.parecidas.map(esc).join(' ou ')}.`:''}</p><p class="obs">Palpite de IA, pode errar. Não toque nem prove por causa dele.</p><nav class="acoes"><button class="bt" id="vf">Mandar ao álbum</button><button class="bt sec" id="vo">Outra foto</button></nav>`;$('rc').scrollTop=0;
@@ -512,7 +517,7 @@ const nomeAlvo=()=>nav.tipo==='obra'?O[nav.id][4]:pessoas.find(p=>p.id===nav.id)
 const SETA='<svg viewBox="0 0 200 260" aria-hidden="true"><g stroke="#143c2c" stroke-width="7" stroke-linejoin="round"><path d="M100 10L182 96L150 96L100 46L50 96L18 96Z"/><path d="M100 88L182 174L150 174L100 124L50 174L18 174Z"/><path d="M100 166L182 252L150 252L100 202L50 252L18 252Z"/></g></svg>';
 const ICO=a=>`<svg viewBox="0 0 48 48" style="transform:rotate(${a}deg)" aria-hidden="true"><path d="M24 40V10M11 22L24 9l13 13"/></svg>`;
 // caminhada simulada: na previa e para testar fora do parque
-function demoAnda(){const s=ra;let t=0;const i=setInterval(()=>{if(ra!==s||!nav)return clearInterval(i);t++;const r=nav.r?.p,A=mt([s.pos.lat,s.pos.lon]);if(!r)return guiaNav();const n=naRota(r,A,nav.s),v=t<22?0:1.1,b=ponto(r,Math.min(n.L,n.s+v)),az=azi(A,ponto(r,n.s+12))+(t<22?70*(1-t/22):Math.sin(t/7)*7);if(n.L-n.s>9){s.pos={lat:REC[0]-b[1]/110700,lon:REC[1]+b[0]/104500,prec:6};s.h=s.h===null?(az+360)%360:(s.h+gira(az,s.h)*.35+360)%360}guiaNav()},110)}
+function demoAnda(){const s=ra;let t=0;const i=setInterval(()=>{if(ra!==s||!nav)return clearInterval(i);t++;const r=nav.r?.p,A=mt([s.pos.lat,s.pos.lon]);if(!r)return guiaNav();const n=naRota(r,A,nav.s),g_=s.hreal?Math.abs(gira(azi(A,ponto(r,n.s+12)),s.h??0))<45:t>=22,v=g_?1.1:0,b=ponto(r,Math.min(n.L,n.s+v)),az=azi(A,ponto(r,n.s+12))+(t<22?70*(1-t/22):Math.sin(t/7)*7);if(n.L-n.s>9){s.pos={lat:REC[0]-b[1]/110700,lon:REC[1]+b[0]/104500,prec:6};if(!s.hreal)s.h=s.h===null?(az+360)%360:(s.h+gira(az,s.h)*.35+360)%360}guiaNav()},110)}
 function guiaNav(){const s=ra;if(!s||!nav)return;const p=s.pos,B0=alvo(),t=$('nt'),se=$('ns');$('nd').textContent=nomeAlvo();
  const diz=(a,x,y='')=>{t.innerHTML=`${a===null?'':ICO(a)}<span><b>${esc(x)}</b><small>${esc(y)}</small></span>`};
  if(!B0){se.hidden=true;diz(null,'Sem a posição da pessoa','Ela desligou a localização. Você pode parar o guia.');return}
@@ -534,8 +539,8 @@ function miniRota(r,A){const h=ra.h||0,k=.42,q=r.map(p=>`${((p[0]-A[0])*k).toFix
  $('nr').innerHTML=`<g transform="rotate(${-h})"><path d="${MP.T.agua}" transform="scale(${k}) translate(${-A[0]} ${-A[1]})" fill="#86bdb6" stroke="none"/><path d="${MP.T.trilha+MP.T.servico}" transform="scale(${k}) translate(${-A[0]} ${-A[1]})" stroke="#f6ecca" stroke-width="9"/><path d="M${q}" stroke="#9e2a3a" stroke-width="5"/><circle cx="${(f[0]-A[0])*k}" cy="${(f[1]-A[1])*k}" r="7" fill="#e3b04b" stroke="#143c2c" stroke-width="2"/></g><path d="M0-10L8 8L0 4L-8 8Z" fill="#fffaf0" stroke="#143c2c" stroke-width="2"/>`}
 function guiar(tipo,id){const p=minha||(API?null:{lat:REC[0],lon:REC[1]});nav={tipo,id,t0:Date.now(),r:null,em:0,dito:{},maxs:0};
  fechaFicha();try{speechSynthesis.cancel()}catch(e){}if(comVoz){const d=tipo==='obra'?O[id][4]:nomeAlvo();fala(`Vamos até ${d}. Vire o corpo até a seta apontar para a frente.`,1)}abreRA()}
-function layoutNav(){$('ra').classList.toggle('nav',!!nav);if(nav){$('ns').innerHTML=SETA;$('ns').hidden=true;$('nf').hidden=true;guiaNav()}}
-$('nx').onclick=()=>fechaRA();$('nsim').onclick=()=>{const s=ra;if(!s||!nav)return;nav.sim=true;nav.r=null;nav.dito={};nav.fim=false;nav.f=undefined;s.sim=true;s.h=null;s.pos={lat:REC[0],lon:REC[1],prec:6};fala('Simulação saindo da recepção.',1);demoAnda();guiaNav()};$('nf').onclick=()=>{const id=nav.id;if(!nav.sim&&!vistos.has(id))marca(id);fechaRA();vai('mapa');abre(id)};
+function layoutNav(){if(TESTE&&nav&&!nav.sim)setTimeout(()=>$('nsim').onclick(),0);$('ra').classList.toggle('nav',!!nav);if(nav){$('ns').innerHTML=SETA;$('ns').hidden=true;$('nf').hidden=true;guiaNav()}}
+$('nx').onclick=()=>fechaRA();$('nsim').onclick=()=>{const s=ra;if(!s||!nav)return;nav.sim=true;nav.r=null;nav.dito={};nav.fim=false;nav.f=undefined;s.sim=true;s.h=null;s.pos=TESTE&&minha?{lat:minha.lat,lon:minha.lon,prec:6}:{lat:REC[0],lon:REC[1],prec:6};fala(TESTE?'Modo de teste.':'Simulação saindo da recepção.',1);demoAnda();guiaNav()};$('nf').onclick=()=>{const id=nav.id;if((!nav.sim||TESTE)&&!vistos.has(id))marca(id);fechaRA();vai('mapa');abre(id)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(b){const[t,...i]=b.dataset.guia.split(':');guiar(t,i.join(':'))}});
 
 // ---- voz e modo bolso ----
@@ -635,11 +640,21 @@ $('cf').onsubmit=e=>{e.preventDefault();conta($('ct').value)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('cm').hidden=!SR;
 $('cm').onclick=()=>{if(ouvindo){ouvindo.stop();return}try{speechSynthesis.cancel()}catch(e){}const s=new SR();ouvindo=s;s.lang='pt-BR';s.interimResults=true;let f='';$('cm').classList.add('on');$('ct').placeholder='Pode falar…';s.onresult=e=>{f=[...e.results].map(r=>r[0].transcript).join(' ');$('ct').value=f};s.onerror=e=>{if(e.error==='not-allowed')toast('Libere o microfone para falar com o guia. Também dá para escrever.')};s.onend=()=>{ouvindo=null;$('cm').classList.remove('on');$('ct').placeholder='Escreva ou fale';if(f)conta(f,true)};try{s.start()}catch(e){s.onend()}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-plano]'))planeja(e.target.closest('[data-plano]').dataset.plano||'c')});
+// ---- modo de teste (?teste): posicao simulada no Inhotim, so neste aparelho, e reconhecimento de qualquer objeto ----
+let andando=false,simRota=null;
+function poeSim(m){minha={lat:REC[0]-m[1]/110700,lon:REC[1]+m[0]/104500,prec:6,t:Date.now()};localSim()}
+function localSim(){if(!TESTE||!minha||!eu)return;let p=pessoas.find(p=>p.id===eu.id);if(!p)pessoas.push(p={id:eu.id,nome:eu.nome,bicho:eu.bicho});p.lat=minha.lat;p.lon=minha.lon;p.em=new Date(Date.now()+desvio).toISOString()}
+function chipTeste(){const c=$('chip');c.hidden=!TESTE;c.innerHTML=andando?'Teste: andando pela rota. <u>Parar</u>':'Teste: posição simulada. <u>Andar pela rota</u>'}
+function passoSim(){if(!TESTE||!minha)return;minha.t=Date.now();localSim();if(!andando||ra)return;const A=mt([minha.lat,minha.lon]);
+ if(simRota?.pausa>Date.now())return;if(!simRota||simRota.fim){const id=seq().find(i=>!vistos.has(i));if(!id){andando=false;chipTeste();toast('Simulação concluída: todas as paradas da rota foram visitadas.');return}simRota={id,r:caminho(A,mt(O[id])).p,s:0}}
+ const L=tam_(simRota.r);simRota.s=Math.min(L,simRota.s+7);poeSim(ponto(simRota.r,simRota.s));if(simRota.s>=L){toast(`Chegou: ${nome_(simRota.id)}.`);marca(simRota.id);simRota={fim:true,pausa:Date.now()+1800}}mapa();prox()}
+function ligaTeste(){if(!TESTE)return;poeSim([0,0]);seguindo=seguindo??-1;setInterval(passoSim,350);chipTeste();$('chip').onclick=()=>{if(!eu)return pedeBicho('Escolha seu bicho para testar.');andando=!andando;simRota=null;vai('mapa');fechaFicha();chipTeste();if(andando)toast('Seu bicho vai percorrer a rota escolhida.')};document.querySelector('#ra [data-k=objeto]').hidden=false}
+function cartaoObjeto(r){ra.id='objeto';$('rc').innerHTML=`<h3>${r.certeza==='alta'?'':'Parece ser: '}${esc(r.nome)}</h3><p>${esc(r.explica)}</p><p class="rn">${esc(r.curiosidade)}</p><p class="obs">Modo de teste. Palpite de IA, pode errar.</p>`;$('rc').scrollTop=0}
 eu=API?le('inhotim-time'):null;
 const fotosDe=id=>{const l=fotos.filter(f=>f.obra===id).slice(0,6);return l.length?`<div><h4>Fotos da família aqui</h4><div class="galeria">${l.map(f=>`<button data-f="${esc(f.id)}" aria-label="Foto de ${esc(f.nome)}"><img src="${esc(f.mini)}" alt=""></button>`).join('')}</div></div>`:''};
 
 $('ini').innerHTML=Array.from({length:9},(_,i)=>570+i*30).map(m=>`<option value="${m}">${h(m)}</option>`).join('');$('ini').value=ini;$('ini').onchange=e=>{ini=+e.target.value;tudo()};
-$('ficha').inert=true;if(minha_.ids.length){instala({ids:minha_.ids.filter(i=>O[i]),alm:minha_.alm,ini:minha_.ini||570,de:minha_.de||REC});if((le('inhotim')||{}).r==='minha'){rota='minha';sel=minha_.ids[0]}}if(rota==='minha')poeIni(R.minha.ini);vai(desk()?'rota':'mapa');tudo();pintaTime();if(eu){const u=le('inhotim-ult');if(u){pessoas=u;pintaTime()}ciclo();recuperaFila();if(le('inhotim-loc'))liga()}else if(!le('inhotim-guia'))passo(1);
+$('ficha').inert=true;ligaTeste();if(minha_.ids.length){instala({ids:minha_.ids.filter(i=>O[i]),alm:minha_.alm,ini:minha_.ini||570,de:minha_.de||REC});if((le('inhotim')||{}).r==='minha'){rota='minha';sel=minha_.ids[0]}}if(rota==='minha')poeIni(R.minha.ini);vai(desk()?'rota':'mapa');tudo();pintaTime();if(eu){const u=le('inhotim-ult');if(u){pessoas=u;pintaTime()}ciclo();recuperaFila();if(le('inhotim-loc')&&!TESTE)liga()}else if(!le('inhotim-guia'))passo(1);
 if(API&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(confereOff,1500)).catch(()=>{});
 if(!navigator.onLine)sinal(false);
 }
