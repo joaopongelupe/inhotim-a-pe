@@ -1,5 +1,5 @@
 // guarda o aplicativo inteiro no aparelho; dados da familia e fotos nunca passam por aqui
-const C='bicho-4',F='fotos-1',H=['thumb.wikimedia.org','live.staticflickr.com'],L=['./','fontes.css','manifest.webmanifest','icone-192.png','fontes/abril.woff2','fontes/as400.woff2','fontes/as400i.woff2','fontes/as500.woff2','fontes/as700.woff2','fontes/as800.woff2'];
+const C='bicho-5',F='fotos-1',H=['thumb.wikimedia.org','live.staticflickr.com'],L=['./','fontes.css','manifest.webmanifest','icone-192.png','fontes/abril.woff2','fontes/as400.woff2','fontes/as400i.woff2','fontes/as500.woff2','fontes/as700.woff2','fontes/literata.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==F).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;

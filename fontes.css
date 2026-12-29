@@ -1,6 +1,8 @@
-@font-face{font-family:'Abril Fatface';src:url(fontes/abril.woff2);font-display:swap}
-@font-face{font-family:'Alegreya Sans';font-weight:400;src:url(fontes/as400.woff2);font-display:swap}
-@font-face{font-family:'Alegreya Sans';font-weight:500;src:url(fontes/as500.woff2);font-display:swap}
-@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(fontes/as700.woff2);font-display:swap}
-@font-face{font-family:'Alegreya Sans';font-weight:800;src:url(fontes/as800.woff2);font-display:swap}
-@font-face{font-family:'Alegreya Sans';font-weight:400;font-style:italic;src:url(fontes/as400i.woff2);font-display:swap}
+@font-face{font-family:'Abril Fatface';src:url(fontes/abril.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Literata';font-weight:600 700;src:url(fontes/literata.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:400;src:url(fontes/as400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:500;src:url(fontes/as500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(fontes/as700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-style:italic;src:url(fontes/as400i.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Literata Reserva';src:local('Noto Serif'),local('Georgia');size-adjust:98%;ascent-override:120%;descent-override:31%}
+@font-face{font-family:'Alegreya Reserva';src:local('Roboto'),local('Helvetica Neue'),local('Arial');size-adjust:90%;ascent-override:100%;descent-override:33%}
