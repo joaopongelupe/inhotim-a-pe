@@ -455,7 +455,7 @@ async function abreRA(){if(!eu&&!nav)return pedeBicho('Escolha seu bicho para us
  if(API&&navigator.geolocation&&!TESTE)s.w=navigator.geolocation.watchPosition(p=>{if(s.sim)return;s.neg=false;s.pos={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy};if(ra===s){placas();if(nav)guiaNav()}},e=>{if(e.code===1)s.neg=true;if(ra===s&&nav)guiaNav()},{enableHighAccuracy:true,maximumAge:5000});
  s.t=setInterval(()=>{olha();if(nav)guiaNav()},700);if(s.m)dica('Aponte para a obra ou para o prédio e segure firme.')}
 function fechaRA(){const s=ra;if(TESTE&&s?.sim&&s.pos){poeSim(mt([s.pos.lat,s.pos.lon]));simRota=null}ra=null;nav=null;try{speechSynthesis.cancel()}catch(e){}apagavel();$('ra').classList.remove('nav','semcam','nmapa');if(s){clearInterval(s.t);s.m?.getTracks().forEach(t=>t.stop());if(s.w!==undefined)navigator.geolocation.clearWatch(s.w)}removeEventListener('deviceorientationabsolute',virou);removeEventListener('deviceorientation',virou);$('rv').srcObject=null;$('rp').innerHTML='';if($('ra').open)$('ra').close()}
-$('qc').onclick=()=>{nav=null;abreRA()};$('rz').onclick=fechaRA;$('ra').addEventListener('close',()=>{if(ra)fechaRA()});$('rb').onclick=()=>{if(ra){ra.id=null;reconhece()}};
+$('qc').onclick=()=>{nav=null;abreRA()};$('rz').onclick=fechaRA;$('ra').addEventListener('close',()=>{if(ra&&!$('ra').open)fechaRA()});$('rb').onclick=()=>{if(ra){ra.id=null;reconhece()}};
 $('rp').onclick=e=>{const b=e.target.closest('[data-o]');if(b)cartao(b.dataset.o,'Escolhida pela placa na tela.')};
 const ORN_F=`<svg viewBox="-60 90 400 480" aria-hidden="true"><use href="#ramo"/></svg>`;
 // ---- fotos reais das obras (licencas livres, credito na ficha); sem foto ou sem sinal, fica a ilustracao ----
