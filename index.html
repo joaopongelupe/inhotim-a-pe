@@ -255,6 +255,13 @@ h1,h2,h3,.it b,.lp b,.gentes b,.quem b,.obs_ b,#nd{overflow-wrap:break-word;text
 .barra{height:12px;border-radius:6px;background:var(--rosa);overflow:hidden;margin-top:9px}.barra u{display:block;height:100%;background:var(--flor);border-radius:6px;transition:width .25s}
 .fila_ ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}.fila_ li{display:flex;align-items:center;gap:10px}.fila_ li i{width:46px;height:46px;flex:none;border-radius:10px;overflow:hidden;background:var(--rosa);display:grid;place-items:center}.fila_ li img{width:100%;height:100%;object-fit:cover}.fila_ li svg{width:24px}.fila_ li span{display:grid;line-height:1.25}.fila_ small{font-size:var(--t-apoio)}
 #abas [data-v=fotos]{position:relative}#upb{position:absolute;top:3px;left:calc(50% + 6px);width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font:700 .8125rem/1 var(--f-txt);font-style:normal;color:var(--tinta);background:radial-gradient(#fffdf2 57%,#0000 59%),conic-gradient(var(--flor) calc(var(--p)*1%),#bfe0d2 0)}#upb.para{background:#f2c14e}#upb[hidden]{display:none}
+/* ---- visor com rolagem lateral ---- */
+#ver header{all:unset;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--st)) 12px 8px 20px;font-weight:700;font-size:1.125rem;flex:none}#ver header button{width:48px;height:48px;border-radius:50%;background:#fffdf2;color:#0f2f24;font-size:1.5rem;line-height:1}
+#ver .rolo{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:none;scrollbar-width:none;outline-offset:-3px}#ver .rolo::-webkit-scrollbar{display:none}
+#ver figure{flex:0 0 100%;width:100%;height:100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden}#ver figure img{width:100%;height:100%;object-fit:contain;filter:blur(6px);-webkit-user-drag:none}#ver figure.ok img{filter:none}
+#ver .vai_{position:absolute;top:44%;width:48px;height:48px;border-radius:50%;background:#fffdf2d9;color:#0f2f24;display:none;place-items:center}#ver .vai_ svg{width:26px;stroke:#0f2f24}#ver .vai_.a{left:12px}#ver .vai_.d{right:12px}@media(hover:hover){#ver .vai_:not([hidden]){display:grid}}
+#ver #vinf{flex:none}#ver #vinf p{margin:0;min-height:2.9em;line-height:1.4}#ver .acoes{grid-template-columns:1fr}#ver .acoes.tres{grid-template-columns:1fr 1fr 1fr}#ver .acoes .bt{padding:4px 8px;line-height:1.15;text-align:center;font-size:1rem}
+html:has(#ver[open]),html:has(#ver[open]) body,#ver{overscroll-behavior:none}
 </style></head><body>
 <p id="sinal" role="status" hidden><b>Sem sinal.</b> Mapa, roteiro e Me guie funcionam.</p><div id="app">
 <main>
@@ -536,9 +543,6 @@ async function sair(exp){if(!exp){try{await api('sair')}catch(e){$('av').textCon
 const tocaPessoa=e=>{const b=e.target.closest('[data-p]');if(b)abrePessoa([b.dataset.p])};$('gentes').onclick=$('tira').onclick=tocaPessoa;
 $('bf').onclick=()=>{obraAlvo=missao=null;pastaAlvo=pastaV;mandar()};
 const reduz=(bm,m,q)=>new Promise((ok,no)=>{const k=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm.v||bm,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('imagem')),'image/jpeg',q)});
-const verFoto=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=fotos.find(f=>f.id===b.dataset.f),d=$('ver');
- d.innerHTML=`<img src="${esc(f.grande)}" alt="Foto de ${esc(f.nome)}"><div><p><b>${esc(f.nome)}</b> · ${hora(f.em)}${O[f.obra]?' · '+O[f.obra][4]:''}</p><nav class="acoes"><a class="bt" href="${esc(f.baixar)}" download="inhotim.jpg">Baixar</a>${f.autor===eu?.id?'<button class="bt sec" id="fm">Mudar de pasta</button><button class="bt sec" id="fd">Apagar</button>':''}<button class="bt sec" id="fc">Fechar</button></nav></div>`;
- d.showModal();pilha();$('fc').onclick=()=>d.close();if($('fm'))$('fm').onclick=()=>{d.close();escolhePasta([f.id])};if($('fd'))$('fd').onclick=async ev=>{const b=ev.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para apagar';return}try{await api('foto_apagar',{id:f.id});d.close();ciclo()}catch(x){b.textContent=x.message}}};
 $('ficha').addEventListener('click',verFoto);
 $('ver').onclick=e=>{if(e.target===$('ver'))$('ver').close()};
 document.addEventListener('visibilitychange',()=>{lePos();if(!document.hidden)ciclo()});addEventListener('online',ciclo);
@@ -983,6 +987,27 @@ async function despacha(){if(enviando||!eu||!fila.length)return;enviando=true;if
    if(e.status&&e.status<500&&![401,408,429].includes(e.status)){tiraFila(fila.shift());lote.ruim++;lote.tot--;toast(e.message);if(fila.length)return despacha()}
    else upErro=e.status===429?e.message:`Sem sinal bom agora. ${fila.length===1?'A foto está guardada':'As fotos estão guardadas'} no celular e ${fila.length===1?'sobe':'sobem'} sozinha${fila.length===1?'':'s'} quando a conexão voltar.`;pintaUp();if(fila.length)return}}
  enviando=false;const ok=lote.ok;lote.fim=1;pintaUp();if(ok){toast(ok===1?'Foto no álbum da família.':`${ok} fotos no álbum da família.`);ciclo()}lote.t=setTimeout(()=>{if(!fila.length){lote={tot:0,ok:0};pintaUp()}},7000)}
+// ---- visor de fotos: desliza para o lado entre as fotos da mesma lista (respeita filtro e pasta) ----
+let visL=[],visI=-1;const visF=i=>fotos.find(f=>f.id===visL[i]);
+function verFoto(e){const b=e.target.closest('[data-f]');if(!b)return;const g=b.closest('#gal,.galeria')||b.parentNode;abreVisor([...g.querySelectorAll('[data-f]')].map(x=>x.dataset.f),b.dataset.f)}
+function abreVisor(ids,id){visL=ids.filter(i=>fotos.some(f=>f.id===i));if(!visL.length)return;const d=$('ver'),k=Math.max(0,visL.indexOf(id)),n=visL.length;visI=-1;
+ d.innerHTML=`<header><span id="vq" role="status"></span><button id="fc" aria-label="Fechar">×</button></header><section class="rolo" id="rolo" tabindex="0" aria-label="Fotos. Deslize para o lado">${visL.map((x,i)=>`<figure data-i="${i}"><img src="${esc(visF(i).mini)}" loading="lazy" alt="Foto de ${esc(visF(i).nome)}"></figure>`).join('')}</section>${n>1?'<button class="vai_ a" id="vant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="vai_ d" id="vprox" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>':''}<div id="vinf"></div>`;
+ if(!d.open){d.showModal();pilha()}const r=$('rolo');r.scrollLeft=k*r.clientWidth;poeFoto(k);
+ r.onscroll=()=>{const i=Math.round(r.scrollLeft/(r.clientWidth||1));if(i!==visI&&visL[i])poeFoto(i)};
+ $('fc').onclick=()=>d.close();if(n>1){$('vant').onclick=()=>passaF(-1);$('vprox').onclick=()=>passaF(1)}}
+function passaF(s){const r=$('rolo'),i=visI+s;if(r&&visL[i])r.scrollTo({left:i*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+// a foto grande so desce para a atual e as vizinhas
+function carregaF(i){const f=visF(i),im=document.querySelector(`#rolo [data-i="${i}"] img`);if(!f||!im||im.dataset.g)return;im.dataset.g='1';const g=new Image();g.onload=()=>{im.src=f.grande;im.parentNode.classList.add('ok')};g.onerror=()=>{delete im.dataset.g};g.src=f.grande}
+function poeFoto(i){visI=i;const f=visF(i);if(!f)return;carregaF(i);carregaF(i+1);carregaF(i-1);$('vq').textContent=`${i+1} de ${visL.length}`;if($('vant')){$('vant').hidden=!i;$('vprox').hidden=i===visL.length-1}
+ const meu=f.autor===eu?.id;$('vinf').innerHTML=`<p><b>${esc(f.nome)}</b>, ${hora(f.em)}${O[f.obra]?`<br>${esc(nome_(f.obra))}`:''}</p><nav class="acoes${meu?' tres':''}"><a class="bt" href="${esc(f.baixar)}" download="inhotim.jpg">Baixar</a>${meu?'<button class="bt sec" id="fm">Mudar de pasta</button><button class="bt sec" id="fd">Apagar</button>':''}</nav>`;
+ if(!meu)return;$('fm').onclick=()=>{$('ver').close();escolhePasta([f.id])};
+ $('fd').onclick=async ev=>{const b=ev.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar';return}b.disabled=true;try{await api('foto_apagar',{id:f.id});fotos=fotos.filter(x=>x.id!==f.id);visL=visL.filter(x=>x!==f.id);pintaFotos();toast('Foto apagada.');if(visL.length)abreVisor(visL,visL[Math.min(i,visL.length-1)]);else $('ver').close();ciclo()}catch(x){b.disabled=false;b.textContent='Apagar';delete b.dataset.c;toast(errP(x))}}}
+$('ver').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();passaF(e.key==='ArrowLeft'?-1:1)}});
+$('ver').addEventListener('close',()=>{visL=[];$('ver').innerHTML=''});
+addEventListener('resize',()=>{const r=$('rolo');if(r&&visI>=0){const i=visI;requestAnimationFrame(()=>{r.scrollLeft=i*r.clientWidth})}});
+// na primeira e na ultima foto, deslizar para fora nao pode virar o "voltar" do navegador
+{let x=0,y=0;const d=$('ver');d.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+d.addEventListener('touchmove',e=>{const r=$('rolo');if(!r||e.touches.length>1||!e.cancelable)return;const dx=e.touches[0].clientX-x,dy=e.touches[0].clientY-y;if(Math.abs(dx)>Math.abs(dy)&&(dx>0&&r.scrollLeft<=1||dx<0&&r.scrollLeft>=r.scrollWidth-r.clientWidth-1))e.preventDefault()},{passive:false})}
 // ---- busca por nome e rota ajustada a mao ----
 // o que as pessoas podem procurar, mas nao da para por na rota hoje
 const FORA_=[['Galeria Cildo Meireles','Cildo Meireles, Através, Desvio para o vermelho','Em manutenção, segundo o site do Inhotim'],['Galeria Doris Salcedo','Doris Salcedo, Neither','Em manutenção, segundo o site do Inhotim'],['Galeria Rivane Neuenschwander','Rivane Neuenschwander','Em manutenção, segundo o site do Inhotim'],['Folly','Valeska Soares','Em manutenção, segundo o site do Inhotim'],['Vegetation Room','Cristina Iglesias','Em manutenção, segundo o site do Inhotim'],['Galeria Nascente','Tororoma, davi de jesus do nascimento','Aberta, mas sem posição confirmada aqui. Siga o mapa do parque'],['Contraplano','Lais Myrrha','Ao ar livre, sem posição confirmada aqui. Siga o mapa do parque']];
