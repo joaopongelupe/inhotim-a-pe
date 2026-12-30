@@ -481,11 +481,11 @@ function pintaFotos(){const p=pastas.find(p=>p.id===pastaV);if(!p)pastaV=null;fo
  $('gal').classList.toggle('edita',editF);$('gal').innerHTML=l.map(f=>{const m=f.autor===eu?.id;return`<button data-f="${esc(f.id)}" ${editF?m?`aria-pressed="${selF.has(f.id)}"`:'disabled':''} aria-label="Foto de ${esc(f.nome)}, ${hora(f.em)}"><img loading="lazy" src="${esc(f.mini)}" alt=""><span>${esc(f.nome.split(' ')[0])}</span></button>`}).join('')}
 $('filtro').onclick=e=>{const b=e.target.closest('[data-a]');if(b){filtro=b.dataset.a||null;pintaFotos()}};
 async function ciclo(){
- if(!eu||ocupado||document.hidden)return;ocupado=true;
- try{const envia=!TESTE&&minha&&seguindo!==null&&(minha!==ultPos||Date.now()-ultEnvio>60000)&&Date.now()-minha.t<120000,m=minha;
+ if(!eu||ocupado||document.hidden)return;ocupado=true;if(API&&relogio&&minha&&Date.now()-minha.t>45000)lePos();
+ try{const envia=!TESTE&&minha&&seguindo!==null&&(!ultPos||reto([minha.lat,minha.lon],[ultPos.lat,ultPos.lon])>=5||Date.now()-ultEnvio>45000)&&Date.now()-minha.t<120000,m=minha;
   const r=await api('estado',envia?{pos:{lat:m.lat,lon:m.lon,prec:m.prec}}:{});if(!eu)return;
   if(envia){ultPos=m;ultEnvio=Date.now()}
-  desvio=Date.parse(r.agora)-Date.now();pessoas=r.pessoas;localSim();await puxaC(r);poupa();
+  desvio=Date.parse(r.agora)-Date.now();pessoas=r.pessoas;localSim();{const p=euP();if(p&&tem(p)&&seguindo!==null&&!TESTE&&minha&&Date.now()-minha.t<120000){p.lat=minha.lat;p.lon=minha.lon}}await puxaC(r);poupa();
   if(r.fotos!==fotos.length||r.ultima!==(fotos[0]?.id??null)){const f=await api('fotos',{tenho:fotos.map(f=>f.id)}),v=new Map(fotos.concat(f.novas).map(x=>[x.id,x]));fotos=f.ids.map(i=>v.get(i)).filter(Boolean)}
   sinal(true);guarda('inhotim-ult',pessoas);if(vista_==='fotos'||pendP().length)puxaPastas();
   pintaTime();
@@ -496,20 +496,21 @@ $('fe').onsubmit=async e=>{e.preventDefault();const bi=document.querySelector('[
  try{eu=await api('entrar',{codigo:chave(),nome:$('nom').value.trim().replace(/\s+/g,' '),bicho:bi});guarda('inhotim-time',eu);pintaTime();passo(3);ciclo()}catch(x){toast(x.message)}$('be').disabled=false};
 $('bichos').innerHTML=Object.entries(BI).filter(([k])=>k!=='urubu').map(([k,b],i)=>`<label>${sala(i)}<input type="radio" name="bi" value="${k}" aria-label="${b[1]}${b[2]?', reservado para '+b[2]:''}">${bic(k)}<span>${b[2]||b[1]}</span></label>`).join('');
 $('bichos').onchange=e=>{const d=BI[e.target.value][2],n=$('nom');if(d)n.value=d;else if(Object.values(BI).some(b=>b[2]===n.value))n.value='';previa()};
-let lePos=()=>{};
+let lePos=()=>{},andouEm=0;const paraGps=()=>{if(relogio)navigator.geolocation?.clearWatch(relogio);relogio=0};
+function andei(){const p=euP();if(!p||!minha||ra)return;const agora=Date.now();if(agora-andouEm<1500)return;const d=tem(p)?reto([p.lat,p.lon],[minha.lat,minha.lon]):1e9;if(d<3)return;andouEm=agora;p.lat=minha.lat;p.lon=minha.lon;p.em=new Date(agora+desvio).toISOString();if(vista_==='mapa'||desk()){mapa();prox()}}
 function liga(){if(TESTE){seguindo=-1;poeSim(mt([minha.lat,minha.lon]));pintaTime();return}
- const ok=p=>{if(seguindo===null)return;semGps=true;minha={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy,t:Date.now()};if(!ultPos)ciclo()};
+ const ok=p=>{if(seguindo===null)return;semGps=true;minha={lat:p.coords.latitude,lon:p.coords.longitude,prec:p.coords.accuracy,t:Date.now()};if(!ultPos)ciclo();else andei()};
  const ko=e=>{if(e.code===1){desliga('O navegador bloqueou a localização. Libere em Ajustes, na permissão de localização deste site, e toque de novo.')}else if(!semGps&&(semGps=true))toast('Ainda sem sinal de GPS. Em área aberta costuma resolver.')};
  if(!API){seguindo=1;ok({coords:{latitude:-20.12472,longitude:-44.21800,accuracy:8}})}
  else if(!navigator.geolocation){toast('Este navegador não oferece localização. Abra o link no Safari ou no Chrome.');return}
- else{seguindo=1;semGps=false;(lePos=()=>{clearTimeout(relogio);if(seguindo===null)return;if(!document.hidden)navigator.geolocation.getCurrentPosition(ok,ko,{enableHighAccuracy:true,maximumAge:15000,timeout:22000});relogio=setTimeout(lePos,30000)})()}
+ else{seguindo=1;semGps=false;(lePos=()=>{paraGps();if(seguindo===null||document.hidden)return;relogio=navigator.geolocation.watchPosition(ok,ko,{enableHighAccuracy:true,maximumAge:3000,timeout:22000})})()}
  $('av').textContent='';guarda('inhotim-loc',1);pintaTime()}
-async function desliga(aviso){aviso=typeof aviso==='string'?aviso:'';if(TESTE)return toast('No modo de teste a posição é simulada e só aparece neste aparelho.');clearTimeout(relogio);seguindo=null;minha=ultPos=null;guarda('inhotim-loc',null);
+async function desliga(aviso){aviso=typeof aviso==='string'?aviso:'';if(TESTE)return toast('No modo de teste a posição é simulada e só aparece neste aparelho.');paraGps();seguindo=null;minha=ultPos=null;guarda('inhotim-loc',null);
  const p=pessoas.find(p=>p.id===eu?.id);if(p)p.lat=p.lon=null;pintaTime();
  while(ocupado)await new Promise(r=>setTimeout(r,200));
  for(let i=0;i<4;i++){try{await api('parar');toast(aviso||'Você saiu do mapa.');ciclo();return}catch(e){if(e.status===401)return;$('av').textContent='Você parou de enviar, mas sem conexão a última posição ainda aparece para a família. Vou tentar apagar de novo.';await new Promise(r=>setTimeout(r,8000));if(seguindo!==null||!eu)return}}}
 async function sair(exp){if(!exp){try{await api('sair')}catch(e){$('av').textContent='Sem conexão para sair com segurança. Tente de novo em instantes.';return}}
- clearTimeout(relogio);seguindo=null;minha=ultPos=null;eu=null;pessoas=[];grupos=[];carB=[];filaC=[];carV=null;guarda('inhotim-carimbos',null);guarda('inhotim-fila-car'+SUF,null);fotos=[];pastas=[];depasta={};pastaV=null;guarda('inhotim-pend-pasta'+SUF,null);zeraFila();filtro=null;guarda('inhotim-ult',null);guarda('inhotim-time',null);guarda('inhotim-loc',null);pintaTime();if(exp)pedeBicho('Sua entrada expirou. Entre de novo com o mesmo nome e bicho.')}
+ paraGps();seguindo=null;minha=ultPos=null;eu=null;pessoas=[];grupos=[];carB=[];filaC=[];carV=null;guarda('inhotim-carimbos',null);guarda('inhotim-fila-car'+SUF,null);fotos=[];pastas=[];depasta={};pastaV=null;guarda('inhotim-pend-pasta'+SUF,null);zeraFila();filtro=null;guarda('inhotim-ult',null);guarda('inhotim-time',null);guarda('inhotim-loc',null);pintaTime();if(exp)pedeBicho('Sua entrada expirou. Entre de novo com o mesmo nome e bicho.')}
 const tocaPessoa=e=>{const b=e.target.closest('[data-p]');if(b)abrePessoa([b.dataset.p])};$('gentes').onclick=$('tira').onclick=tocaPessoa;
 function mandar(){if(!eu)return pedeBicho('Escolha seu bicho para mandar fotos.');$('arq').click()}
 $('bf').onclick=()=>{obraAlvo=missao=null;pastaAlvo=pastaV;mandar()};
@@ -528,8 +529,8 @@ const verFoto=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=foto
  d.showModal();pilha();$('fc').onclick=()=>d.close();if($('fm'))$('fm').onclick=()=>{d.close();escolhePasta([f.id])};if($('fd'))$('fd').onclick=async ev=>{const b=ev.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para apagar';return}try{await api('foto_apagar',{id:f.id});d.close();ciclo()}catch(x){b.textContent=x.message}}};
 $('ficha').addEventListener('click',verFoto);
 $('ver').onclick=e=>{if(e.target===$('ver'))$('ver').close()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){lePos();ciclo()}});addEventListener('online',ciclo);
-setInterval(ciclo,25000);
+document.addEventListener('visibilitychange',()=>{lePos();if(!document.hidden)ciclo()});addEventListener('online',ciclo);
+setInterval(ciclo,5000);
 $('qb').onclick=()=>$('qa').click();
 const aqui=()=>new Promise(ok=>{if(ra?.pos)return ok(ra.pos);if(minha&&Date.now()-minha.t<120000)return ok(minha);ok(null)});
 $('qa').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!ra)return;try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'});await reconhece(bm)}catch(x){dica('Não consegui abrir esse arquivo como foto.')}};
