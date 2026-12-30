@@ -219,6 +219,10 @@ h1,h2,h3,.it b,.lp b,.gentes b,.quem b,.obs_ b,#nd{overflow-wrap:break-word;text
 .trp .no_ .vulto{width:60px;height:60px;stroke:none;filter:brightness(0) invert(.78) sepia(.25) hue-rotate(70deg);opacity:.5}.trp .no_ em{position:absolute;left:-5px;top:-5px;min-width:32px;height:32px;border-radius:16px;background:#fffdf2;color:var(--tinta);font:700 1.0625rem/32px var(--f-tit);text-align:center}.trp li:nth-child(even) .no_ em{left:auto;right:-5px}
 @media(min-width:600px) and (max-width:899px){.capa.cena_{height:66vw}}
 @media(min-width:351px){.bichos label span{white-space:nowrap;padding:4px 6px}}
+/* guia encolhido: corujinha na coluna da direita */
+.lado #pergm{display:grid;place-items:center;padding:0}.lado #pergm[hidden]{display:none}.lado #pergm svg{width:30px;height:30px;stroke:none;fill:none}.sem-l .lado #pergm:not([hidden]){display:grid}
+.lado #pergm svg{width:32px;height:32px}
+@media(max-height:719px) and (max-width:899px){.lado #pergm{position:absolute;right:54px;bottom:0}}
 </style></head><body>
 <p id="sinal" role="status" hidden><b>Sem sinal.</b> Mapa, roteiro e Me guie funcionam.</p><div id="app">
 <main>
@@ -1094,14 +1098,15 @@ function duvidaLocal(t){const x=' '+semAc(t)+' ',ob=quais(x),R=(resposta,pa,o)=>
  if(/sinal|internet|wi-?fi|offline/.test(x))return R('Depois de aberto com internet, o app guarda o mapa, o roteiro e o Me guie. Sem sinal, fotos e carimbos esperam e saem quando a conexão voltar.');
  return null}
 function pintaSug(){$('sug').innerHTML=SUGS[planoM].map(s=>`<button data-s>${s}</button>`).join('')}
-// botao do guia: arrasta para onde quiser, o × oculta e o Roteiro traz de volta
+// botao do guia: arrasta para onde quiser, o × encolhe para uma corujinha na coluna da direita e o Roteiro traz de volta
 {const el=$('perg'),pai=el.parentElement;let ini_=null,mexeu=0,lug=le('inhotim-perg-lugar');
 const poe=()=>{if(!lug)return el.removeAttribute('style');const W=pai.clientWidth,H=pai.clientHeight,w=el.offsetWidth,h_=el.offsetHeight;if(!w||!W)return;const ab=desk()?12:$('abas').offsetHeight+28,x=Math.max(6,Math.min(W-w-6,lug[0]*(W-w))),y=Math.max(6,Math.min(H-h_-ab,lug[1]*H));el.style.cssText=`left:${x}px;top:${y}px;bottom:auto`};
-const mostra=v=>{el.hidden=!v;$('pergv').hidden=v;guarda('inhotim-perg-some',v?null:1);if(v)poe()};
+$('rl').insertAdjacentHTML('afterend','<button id="pergm" data-plano="d" aria-label="Perguntar ao guia" hidden><svg viewBox="0 0 25 25" aria-hidden="true">'+DES.coruja+'</svg></button>');
+const mostra=v=>{el.hidden=!v;$('pergm').hidden=v;$('pergv').hidden=v;guarda('inhotim-perg-some',v?null:1);if(v)poe()};
 el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect();ini_=[e.clientX,e.clientY,r.left-pai.getBoundingClientRect().left,r.top-pai.getBoundingClientRect().top,e.pointerId];mexeu=0});
 addEventListener('pointermove',e=>{if(!ini_||e.pointerId!==ini_[4])return;const dx=e.clientX-ini_[0],dy=e.clientY-ini_[1];if(!mexeu&&Math.hypot(dx,dy)<9)return;mexeu=1;el.classList.add('leva');lug=[(ini_[2]+dx)/Math.max(1,pai.clientWidth-el.offsetWidth),(ini_[3]+dy)/pai.clientHeight].map(v=>Math.max(0,Math.min(1,v)));poe()});
 const fim=e=>{if(!ini_||e.pointerId!==ini_[4])return;ini_=null;el.classList.remove('leva');if(mexeu){guarda('inhotim-perg-lugar',lug);setTimeout(()=>mexeu=0,350)}};addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
-el.addEventListener('click',e=>{if(mexeu){e.stopPropagation();e.preventDefault();return}if(e.target.closest('#pergx')){e.stopPropagation();mostra(false);toast('Botão do guia oculto. Para trazer de volta, abra o Roteiro.')}},true);
+el.addEventListener('click',e=>{if(mexeu){e.stopPropagation();e.preventDefault();return}if(e.target.closest('#pergx')){e.stopPropagation();mostra(false);toast('O guia virou a corujinha à direita. Toque nela para perguntar.')}},true);
 $('pergv').onclick=()=>{mostra(true);vai('mapa')};{const ro=new ResizeObserver(poe);ro.observe(pai);ro.observe(el)}mostra(!le('inhotim-perg-some'))}
 // ---- modo de teste (?teste): posicao simulada no Inhotim, so neste aparelho, e reconhecimento de qualquer objeto ----
 let andando=false,simRota=null;
